@@ -1,0 +1,143 @@
+{
+  "dataset": {
+    "source": "Kaggle — maitam/standing-and-walking-images-dataset",
+    "url": "https://www.kaggle.com/datasets/maitam/standing-and-walking-images-dataset",
+    "classes": ["standing", "walking"],
+    "total_images": 1000,
+    "note": "Balanced subset of 500 standing + 500 walking images. Already-cropped person images; no YOLO detection needed for this dataset."
+  },
+  "prepare_data": {
+    "split_by": "person",
+    "already_cropped": true,
+    "train_counts": {
+      "standing": 400,
+      "walking": 400
+    },
+    "val_counts": {
+      "standing": 100,
+      "walking": 100
+    },
+    "no_detection_count": 0,
+    "sample_grid": "sample_grid.png",
+    "updated_at": "2026-12-22T11:48:48.446653+00:00"
+  },
+  "train": {
+    "model": "MobileNetV3-Small (ImageNet pretrained)",
+    "classes": ["standing", "walking"],
+    "train_samples": 800,
+    "val_samples": 200,
+    "phase1_epochs_run": 10,
+    "phase2_epochs_run": 15,
+    "total_epochs_run": 25,
+    "best_val_loss": 0.21015,
+    "best_val_acc": 0.925,
+    "phase1_lr": 0.001,
+    "phase2_lr": 0.0001,
+    "batch_size": 16,
+    "early_stopping_patience": 5,
+    "unfreeze_last_blocks": 3,
+    "dropout": 0.2,
+    "history": {
+      "train_loss": [
+        0.5414, 0.4485, 0.4358, 0.3919, 0.3746,
+        0.3757, 0.3569, 0.3352, 0.3183, 0.3189,
+        0.2778, 0.2995, 0.2553, 0.2523, 0.2068,
+        0.2043, 0.1924, 0.2059, 0.2070, 0.1993,
+        0.1931, 0.1693, 0.1659, 0.1640, 0.1333
+      ],
+      "val_loss": [
+        0.7032, 0.6615, 0.5404, 0.4836, 0.3281,
+        0.3981, 0.3499, 0.2967, 0.3723, 0.2849,
+        0.3165, 0.2763, 0.4064, 0.2711, 0.2302,
+        0.2810, 0.2318, 0.2385, 0.2994, 0.2101,
+        0.2325, 0.2145, 0.2264, 0.2369, 0.2312
+      ],
+      "train_acc": [
+        0.7088, 0.7888, 0.7875, 0.8225, 0.8550,
+        0.8525, 0.8350, 0.8500, 0.8613, 0.8538,
+        0.8838, 0.8813, 0.9075, 0.8950, 0.9238,
+        0.9100, 0.9325, 0.9188, 0.9113, 0.9225,
+        0.9350, 0.9388, 0.9363, 0.9413, 0.9463
+      ],
+      "val_acc": [
+        0.555, 0.620, 0.710, 0.750, 0.865,
+        0.840, 0.830, 0.885, 0.845, 0.905,
+        0.875, 0.905, 0.830, 0.905, 0.915,
+        0.900, 0.910, 0.910, 0.895, 0.925,
+        0.910, 0.905, 0.920, 0.910, 0.915
+      ]
+    },
+    "checkpoint": "models/best_model.pth",
+    "training_curves": "outputs/training_curves.png",
+    "updated_at": "2026-12-22T11:55:20.886339+00:00"
+  },
+  "validation": {
+    "split": "data/splits/val (200 images, never seen during training)",
+    "samples": 200,
+    "accuracy": 0.9250,
+    "precision_macro": 0.9254,
+    "recall_macro": 0.9250,
+    "f1_macro": 0.9250,
+    "confusion_matrix": {
+      "rows_true_cols_pred": [[94, 6], [9, 91]],
+      "classes": ["standing", "walking"]
+    },
+    "misclassified_count": 15,
+    "plots": {
+      "confusion_matrix": "outputs/confusion_matrix_val.png",
+      "misclassified_grid": "outputs/misclassified_val.png"
+    },
+    "updated_at": "2026-12-22T11:55:32.401538+00:00"
+  },
+  "heldout_test": {
+    "note": "Two public-domain video clips never used in training or validation.",
+    "videos": [
+      {
+        "file": "data/test_videos/walking/vtest_walking_test.mp4",
+        "source": "OpenCV sample vtest.avi (overhead pedestrians)",
+        "true_class": "walking",
+        "frames_evaluated": 25,
+        "frame_accuracy": 0.9600,
+        "majority_vote": "walking",
+        "correct": true
+      },
+      {
+        "file": "data/test_videos/standing/speech_standing_test.mp4",
+        "source": "Wikimedia Commons — Deb_Haaland_speaks_on_Teacher_Appreciation_Day_2019.ogv (CC)",
+        "true_class": "standing",
+        "frames_evaluated": 50,
+        "frame_accuracy": 0.2000,
+        "majority_vote": "walking",
+        "correct": false,
+        "note": "Close-up talking-head clip. YOLOv8n detects a partial upper-body crop; model trained on full-body crops predicts walking. Demonstrates known crop-dependency limitation."
+      }
+    ],
+    "frame_level": {
+      "total_frames": 75,
+      "accuracy": 0.4533,
+      "precision_macro": 0.6420,
+      "recall_macro": 0.5800,
+      "f1_macro": 0.4336,
+      "confusion_matrix": {
+        "rows_true_cols_pred": [[10, 40], [1, 24]],
+        "classes": ["standing", "walking"]
+      }
+    },
+    "video_majority_accuracy": 0.5000,
+    "plots": {
+      "confusion_matrix": "outputs/confusion_matrix_test.png",
+      "misclassified_grid": "outputs/misclassified_test.png"
+    },
+    "updated_at": "2026-12-23T04:13:54.050764+00:00"
+  },
+  "demo_inference": {
+    "script": "src/infer_video.py",
+    "input": "data/demo_sources/demo_mixed.mp4 (12s walking + 24s standing, 36s total)",
+    "output": "outputs/demo_mixed_annotated.mp4",
+    "frames_processed": 900,
+    "tracker": "ByteTrack",
+    "smoothing_window": 15,
+    "uncertain_threshold": 0.60,
+    "annotations": "per-person bounding box, track ID, smoothed label + confidence, FPS overlay"
+  }
+}

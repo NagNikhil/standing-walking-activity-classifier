@@ -1,0 +1,59 @@
+seed: 42
+
+paths:
+  raw_videos_dir: "data/raw_videos"
+  frames_dir: "data/frames"
+  splits_dir: "data/splits"
+  test_videos_dir: "data/test_videos"
+  models_dir: "models"
+  outputs_dir: "outputs"
+
+classes:
+  - standing
+  - walking
+
+extract_frames:
+  target_per_class: 100
+  min_interval_sec: 0.5
+  duplicate_mad_threshold: 4.0
+  video_extensions:
+    - ".mp4"
+    - ".avi"
+    - ".mov"
+    - ".mkv"
+
+prepare_data:
+  yolo_model: "yolov8n.pt"
+  yolo_conf: 0.25
+  person_class_id: 0
+  pad_ratio: 0.10
+  image_size: 224
+  val_ratio: 0.20
+  split_by: "person"
+
+train:
+  batch_size: 16
+  num_workers: 0
+  phase1_epochs: 10
+  phase2_epochs: 20
+  phase1_lr: 0.001
+  phase2_lr: 0.0001
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+  unfreeze_last_blocks: 3
+  dropout: 0.2
+
+evaluate:
+  near_perfect_threshold: 0.98
+  test_frame_interval_sec: 0.5
+  max_misclassified_grid: 16
+
+infer:
+  tracker: "bytetrack.yaml"
+  smooth_window: 15
+  confidence_threshold: 0.60
+  show_window: false
+
+
+
+

@@ -1,0 +1,21 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Raw data (too large — download from Kaggle link in README)
+data/raw_videos/
+data/frames/
+data/splits/
+data/demo_sources/
+
+# Large generated outputs, trained model, and weights are tracked for submission
+# (all files are < 15 MB, well under GitHub's 100 MB limit)
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
